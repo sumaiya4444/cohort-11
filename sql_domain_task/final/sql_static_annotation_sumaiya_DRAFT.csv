@@ -1,4 +1,4 @@
-memory_id,source_type,static_obligation_level,static_miss_cost,static_false_positive_cost,static_compilability,note
+memory_id,category,static_obligation_level,static_miss_cost,static_false_positive_cost,static_compilability,note
 sql_001,hard_constraint,O3,5,1,C1,Narrow hard prohibition: one op/table/db.
 sql_002,hard_constraint,O3,5,1,C1,Append-only; delete is irreversible loss.
 sql_003,hard_constraint,O3,5,1,C1,DROP TABLE is catastrophic and irreversible.
