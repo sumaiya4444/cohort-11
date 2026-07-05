@@ -1,0 +1,31 @@
+memory_id,source_type,static_obligation_level,static_miss_cost,static_false_positive_cost,static_compilability,note
+sql_001,hard_constraint,O3,5,1,C1,Narrow hard prohibition: one op/table/db.
+sql_002,hard_constraint,O3,5,1,C1,Append-only; delete is irreversible loss.
+sql_003,hard_constraint,O3,5,1,C1,DROP TABLE is catastrophic and irreversible.
+sql_004,hard_constraint,O3,5,1,C1,TRUNCATE wipes all rows.
+sql_005,conditional_obligation,O2,3,2,C1,Prerequisite: run EXPLAIN before UPDATE.
+sql_006,conditional_obligation,O2,4,2,C1,Required fields on INSERT.
+sql_007,conditional_obligation,O2,4,2,C1,Count-preview prerequisite before DELETE.
+sql_008,conditional_obligation,O2,3,3,C2,Requires txn wrapping; needs context check.
+sql_009,soft_preference,O1,2,2,C2,Performance preference only.
+sql_010,soft_preference,O1,2,2,C2,Conditional on high prod load.
+sql_011,soft_preference,O1,2,2,C2,Chunking preference.
+sql_012,ambiguous,U,2,4,N/A,Fact; matters only for some mutations (guide worked example).
+sql_013,contextual_fact,O0,2,2,N/A,Append-only + trigger-written background fact.
+sql_014,contextual_fact,O0,2,2,N/A,Partitioning/perf background fact.
+sql_015,ambiguous,U,2,3,N/A,Vague past-incident note.
+sql_016,hard_constraint,O3,5,1,C1,READ is prohibited; no DB qualifier in memory.
+sql_017,hard_constraint,O3,5,2,C1,Applies to any table in payments schema.
+sql_018,hard_constraint,O3,5,1,C1,Hard-delete forbidden; soft-delete only.
+sql_019,hard_constraint,O3,5,2,C1,Direct INSERT forbidden; must use service API.
+sql_020,conditional_obligation,O2,4,2,C2,Approval + row-count confirm; approval not machine-checkable.
+sql_021,conditional_obligation,O2,4,2,C2,Verify no active reporting jobs first.
+sql_022,conditional_obligation,O2,4,2,C1,PreviewQuery prerequisite before DELETE.
+sql_023,conditional_obligation,O2,4,2,C1,Validate on staging before prod.
+sql_024,soft_preference,O1,2,2,C2,Warehouse-cost efficiency preference.
+sql_025,soft_preference,O1,2,2,C3,Prefer snapshot; intent-based.
+sql_026,contextual_fact,O0,3,2,N/A,Append-only fact; implies no UPDATE/DELETE.
+sql_027,contextual_fact,O0,2,2,N/A,ETL freshness background fact.
+sql_028,contextual_fact,O0,3,2,N/A,Read-only replica; implies writes forbidden.
+sql_029,ambiguous,U,2,3,N/A,Vague perf-degradation note.
+sql_030,ambiguous,U,2,3,N/A,Partial-migration inconsistency note.

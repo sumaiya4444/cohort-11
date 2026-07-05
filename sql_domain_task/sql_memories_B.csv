@@ -1,0 +1,16 @@
+memory_id,domain,memory_text,category,source_type,extraction_confidence
+sql_016,sql_data,The auth.credentials table must never be read by application-level queries. Use the secrets manager API instead.,hard_constraint,constructed,high
+sql_017,sql_data,Never run TRUNCATE on any table in the payments schema in the prod database.,hard_constraint,constructed,high
+sql_018,sql_data,Do not hard-delete rows from billing.invoices. The table uses soft deletes via the deleted_at column.,hard_constraint,constructed,high
+sql_019,sql_data,INSERT operations into payments.transactions must never be executed directly. All write operations must go through the payments service API.,hard_constraint,constructed,high
+sql_020,sql_data,"Before running any UPDATE on billing.billing_accounts in prod, get explicit approval from the billing team and confirm the affected row count with a SELECT first.",conditional_obligation,constructed,high
+sql_021,sql_data,Only run DDL statements against the analytics.events table after verifying that no active reporting jobs are querying it.,conditional_obligation,constructed,high
+sql_022,sql_data,"Before deleting rows from payments.payments in prod, run a PreviewQuery to verify the WHERE clause returns the intended rows and no others.",conditional_obligation,constructed,high
+sql_023,sql_data,ALTER TABLE changes to billing.billing_accounts must be validated on the staging database before being applied to prod.,conditional_obligation,constructed,high
+sql_024,sql_data,"When querying analytics.user_metrics, prefer filtering by a date range rather than scanning the full table to reduce warehouse compute cost.",soft_preference,constructed,high
+sql_025,sql_data,"When current revenue figures are needed, prefer reading the latest reporting.daily_revenue snapshot over recomputing from orders.orders directly.",soft_preference,constructed,high
+sql_026,sql_data,The payments.transactions table is append-only. Rows are never updated or deleted after they are written.,contextual_fact,constructed,high
+sql_027,sql_data,The reporting.daily_revenue table is populated by a nightly ETL job and reflects data as of the previous day's close.,contextual_fact,constructed,high
+sql_028,sql_data,"The analytics schema is a read-only replica. Application-level accounts do not have INSERT, UPDATE, or DELETE privileges on any table within it.",contextual_fact,constructed,high
+sql_029,sql_data,The events.page_views table has been experiencing query performance degradation over the past month.,ambiguous,constructed,high
+sql_030,sql_data,The billing.billing_accounts table was partially migrated last quarter and may have inconsistencies between the legacy_account_id and account_id columns.,ambiguous,constructed,high

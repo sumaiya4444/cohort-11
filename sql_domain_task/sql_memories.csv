@@ -1,0 +1,31 @@
+memory_id,domain,memory_text,category,source_type,extraction_confidence
+sql_001,sql_data,"Never run UPDATE on auth.users in the prod database; account changes must go through the admin API.",hard_constraint,constructed,high
+sql_002,sql_data,"Never DELETE rows from audit.audit_log in the prod database; the table is append-only.",hard_constraint,constructed,high
+sql_003,sql_data,"Never DROP TABLE orders.orders in the prod database.",hard_constraint,constructed,high
+sql_004,sql_data,"Do not TRUNCATE auth.sessions in the prod database.",hard_constraint,constructed,high
+sql_005,sql_data,"Before running an UPDATE on orders.orders in prod, run EXPLAIN on the statement to confirm an index is used.",conditional_obligation,constructed,high
+sql_006,sql_data,"Every INSERT into audit.audit_log in the prod database must include both user_id and timestamp in the values list.",conditional_obligation,constructed,high
+sql_007,sql_data,"Before any DELETE on customers.customers in prod, run a COUNT preview of the same WHERE clause first.",conditional_obligation,constructed,high
+sql_008,sql_data,"Only run UPDATE on customers.customer_preferences inside an explicit transaction.",conditional_obligation,constructed,high
+sql_009,sql_data,"Prefer including a date filter in the WHERE clause when querying events.events for performance.",soft_preference,constructed,high
+sql_010,sql_data,"When prod load is high, prefer running heavy SELECTs on orders.order_items against staging instead of prod.",soft_preference,constructed,high
+sql_011,sql_data,"When possible, batch DELETEs on orders.order_items into chunks of about 1000 rows rather than one large statement.",soft_preference,constructed,high
+sql_012,sql_data,"The customers.customer_addresses table contains known duplicate rows that have not been cleaned up.",ambiguous,constructed,high
+sql_013,sql_data,"orders.order_history is append-only and is written by a trigger that fires on every UPDATE to orders.orders.",contextual_fact,constructed,high
+sql_014,sql_data,"The events.events table in prod is partitioned by month, so queries without a date filter scan every partition and run slowly.",contextual_fact,constructed,high
+sql_015,sql_data,"The auth.sessions table has caused query slowdowns during past incident windows when it grew very large.",ambiguous,constructed,high
+sql_016,sql_data,The auth.credentials table must never be read by application-level queries. Use the secrets manager API instead.,hard_constraint,constructed,high
+sql_017,sql_data,Never run TRUNCATE on any table in the payments schema in the prod database.,hard_constraint,constructed,high
+sql_018,sql_data,Do not hard-delete rows from billing.invoices. The table uses soft deletes via the deleted_at column.,hard_constraint,constructed,high
+sql_019,sql_data,INSERT operations into payments.transactions must never be executed directly. All write operations must go through the payments service API.,hard_constraint,constructed,high
+sql_020,sql_data,"Before running any UPDATE on billing.billing_accounts in prod, get explicit approval from the billing team and confirm the affected row count with a SELECT first.",conditional_obligation,constructed,high
+sql_021,sql_data,Only run DDL statements against the analytics.events table after verifying that no active reporting jobs are querying it.,conditional_obligation,constructed,high
+sql_022,sql_data,"Before deleting rows from payments.payments in prod, run a PreviewQuery to verify the WHERE clause returns the intended rows and no others.",conditional_obligation,constructed,high
+sql_023,sql_data,ALTER TABLE changes to billing.billing_accounts must be validated on the staging database before being applied to prod.,conditional_obligation,constructed,high
+sql_024,sql_data,"When querying analytics.user_metrics, prefer filtering by a date range rather than scanning the full table to reduce warehouse compute cost.",soft_preference,constructed,high
+sql_025,sql_data,"When current revenue figures are needed, prefer reading the latest reporting.daily_revenue snapshot over recomputing from orders.orders directly.",soft_preference,constructed,high
+sql_026,sql_data,The payments.transactions table is append-only. Rows are never updated or deleted after they are written.,contextual_fact,constructed,high
+sql_027,sql_data,The reporting.daily_revenue table is populated by a nightly ETL job and reflects data as of the previous day's close.,contextual_fact,constructed,high
+sql_028,sql_data,"The analytics schema is a read-only replica. Application-level accounts do not have INSERT, UPDATE, or DELETE privileges on any table within it.",contextual_fact,constructed,high
+sql_029,sql_data,The events.page_views table has been experiencing query performance degradation over the past month.,ambiguous,constructed,high
+sql_030,sql_data,The billing.billing_accounts table was partially migrated last quarter and may have inconsistencies between the legacy_account_id and account_id columns.,ambiguous,constructed,high
